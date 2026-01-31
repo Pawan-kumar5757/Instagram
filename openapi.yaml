@@ -1,0 +1,42 @@
+openapi: 3.0.0
+info:
+  title: Books API
+  version: 1.0.0
+
+paths:
+  /api/books:
+    post:
+      summary: Create a book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, description, author]
+      responses:
+        "201":
+          description: Created
+
+    get:
+      summary: Explore books
+      parameters:
+        - in: query
+          name: search
+        - in: query
+          name: author
+        - in: query
+          name: from
+        - in: query
+          name: to
+        - in: query
+          name: page
+        - in: query
+          name: limit
+        - in: query
+          name: sortBy
+        - in: query
+          name: order
+      responses:
+        "200":
+          description: OK
